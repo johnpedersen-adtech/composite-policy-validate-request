@@ -1,0 +1,46 @@
+{
+  "policies": [
+    {
+      "handler": {
+        "export": "RequestValidationInboundPolicy",
+        "module": "$import(@zuplo/runtime)",
+        "options": {
+          "includeRequestInLogs": false,
+          "logLevel": "info",
+          "validateBody": "reject-and-log",
+          "validateHeaders": "none",
+          "validatePathParameters": "log-only",
+          "validateQueryParameters": "log-only"
+        }
+      },
+      "name": "request-validation-inbound",
+      "policyType": "request-validation-inbound"
+    },
+    {
+      "handler": {
+        "export": "CompositeInboundPolicy",
+        "module": "$import(@zuplo/runtime)",
+        "options": {
+          "policies": [
+            "request-validation-inbound"
+          ]
+        }
+      },
+      "name": "composite-inbound",
+      "policyType": "composite-inbound"
+    },
+    {
+      "handler": {
+        "export": "CompositeInboundPolicy",
+        "module": "$import(@zuplo/runtime)",
+        "options": {
+          "policies": [
+            "composite-inbound"
+          ]
+        }
+      },
+      "name": "composite-inbound-2",
+      "policyType": "composite-inbound"
+    }
+  ]
+}
